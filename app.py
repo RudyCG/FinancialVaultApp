@@ -27,7 +27,20 @@ def encrypt_data(file_content):
 # User Interface
 st.set_page_config(page_title="Financial Vault", page_icon="🔒")
 st.title("🔒 Financial Vault: PII Masking Tool")
+st.markdown("""
+    **Protect your privacy.** 
+    This tool automatically identifies and masks sensitive Personal Identifiable Information (PII) 
+    from financial statements, allowing you to share data safely with advisors or apps.
+""")
 st.write("Upload a `.txt` file with names and balances to see the secure masking in action.")
+
+# User guide:
+with st.expander("See expected file format"):
+    st.code("""
+    Rodolfo Cardenas, 5000.00
+    John Doe, 150.00
+    Jane Smith, 50.00
+    """, language="text")
 
 # Starting Upload box
 uploaded_file = st.file_uploader("Choose your data file", type="txt")
