@@ -49,17 +49,25 @@ if uploaded_file is not None:
     # Run the logic when a file is uploaded
     results = encrypt_data(uploaded_file.read())
 
-    # Show the results on the screen
-    st.subheader("Processed Results")
-    for item in results:
-        st.success(item)  # results look better and green color
+    # Create two columns side-by-side (ratio of 3 to 1)
+    col1, col2 = st.columns([3, 1])
 
-    #Download button
-    st.divider()
-    download_file = "\n".join(results)
-    st.download_button(
-        label="Download Masked Data (.txt)",
-        data = download_file,
-        file_name = "secured_data.txt",
-        mime = "text/plain"
-    )
+    # LEFT COLUMN Preview section
+    with col1:
+        st.subheader("Processed Results")
+        for item in results:
+            st.success(item)
+
+    # RIGHT COLUMN Action section (Anchored at the top)
+    with col2:
+        st.subheader("Actions")
+
+        downloadable_text = "\n".join(results)
+
+        st.download_button(
+            label = "📥 Download (.txt)",
+            data = downloadable_text,
+            file_name = "secured_financial_data.txt",
+            mime = "text/plain",
+            use_container_width = True
+        )
