@@ -34,6 +34,19 @@ st.markdown("""
 """)
 st.write("Upload a `.txt` file with names and balances to see the secure masking in action.")
 
+with st.sidebar:
+    st.header("📋 Audit Classification Key")
+    st.write("This application redacts PII and appends an audit tag based on balance milestones:")
+
+    st.success(
+        "**[Grade A] Enterprise Account Tag**\n\nBalances ≥ $1,000. Uses a trailing `...` locator string for high-balance tracking.")
+    st.info(
+        "**[Grade B] Mid-Tier Account Tag**\n\nBalances between $100 and $999. Uses a trailing `***` locator string.")
+    st.warning("**[Grade C] Retail Account Tag**\n\nBalances under $100. Uses a trailing `###` locator string.")
+
+    st.divider()
+    st.caption("Data processed uniformly via character-truncation formatting.")
+
 # User guide:
 with st.expander("See expected file format"):
     st.code("""
