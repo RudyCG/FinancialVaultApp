@@ -53,3 +53,13 @@ if uploaded_file is not None:
     st.subheader("Processed Results")
     for item in results:
         st.success(item)  # results look better and green color
+
+    #Download button
+    st.divider()
+    download_file = "\n".join(results)
+    st.download_button(
+        label="Download Masked Data (.txt)",
+        data = download_file,
+        file_name = "secured_data.txt",
+        mime = "text/plain"
+    )
