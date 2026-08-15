@@ -1,58 +1,33 @@
 import streamlit as st
-
-def encrypt_data(file_content):
-    secured_list = []
-    # This turns the uploaded file bytes into readable lines
-    lines = file_content.decode("utf-8").splitlines()
-
-    for line in lines:
-        parts = line.strip().split(",")
-        if len(parts) == 2:
-            name = parts[0].strip()
-            balance = float(parts[1])
-
-            # Masking logic: Show half the name
-            visible = 1 if len(name) <= 1 else len(name) // 2
-
-            if balance >= 1000:
-                masked = f"[Grade A] Secure: {name[0:visible]}..."
-            elif balance >= 100:
-                masked = f"[Grade B] Secure: {name[0:visible]}***"
-            else:
-                masked = f"[Grade C] Secure: {name[0:visible]}###"
-            secured_list.append(masked)
-    return secured_list
-
+from pii_sanitizer import PIISanitizer
 
 # User Interface
 st.set_page_config(page_title="Financial Vault", page_icon="🔒")
+sanitizer = PIISanitizer() #Initializing instance
 st.title("🔒 Financial Vault: PII Masking Tool")
 st.markdown("""
     **Protect your privacy.** 
     This tool automatically identifies and masks sensitive Personal Identifiable Information (PII) 
     from financial statements, allowing you to share data safely with advisors or apps.
 """)
-st.write("Upload a `.txt` file with names and balances to see the secure masking in action.")
+st.write("Upload a `.txt` file containing any text with phone numbers, emails, or SSNs to see the masking in action.")
 
 with st.sidebar:
-    st.header("📋 Audit Classification Key")
-    st.write("This application redacts PII and appends an audit tag based on balance milestones:")
+    st.header("📋 Detection Key")
+    st.write("This application scans your text and masks the following types of sensitive data:")
 
-    st.success(
-        "**[Grade A] Enterprise Account Tag**\n\nBalances ≥ $1,000. Uses a trailing `...` locator string for high-balance tracking.")
-    st.info(
-        "**[Grade B] Mid-Tier Account Tag**\n\nBalances between $100 and $999. Uses a trailing `***` locator string.")
-    st.warning("**[Grade C] Retail Account Tag**\n\nBalances under $100. Uses a trailing `###` locator string.")
+    st.info("**📞 Phone Numbers**\n\nFormat: `XXX-XXX-XXXX` → masked as `[MASKED_PHONE]`")
+    st.success("**📧 Email Addresses**\n\nAny valid email format → masked as `[MASKED_EMAIL]`")
+    st.warning("**🔒 Social Security Numbers**\n\nFormat: `XXX-XX-XXXX` → masked as `[MASKED_SSN]`")
 
     st.divider()
-    st.caption("Data processed uniformly via character-truncation formatting.")
+    st.caption("Detection powered by pattern matching (regex) across the full text.")
 
 # User guide:
 with st.expander("See expected file format"):
     st.code("""
-    Rodolfo Cardenas, 5000.00
-    John Doe, 150.00
-    Jane Smith, 50.00
+    Contact John Doe at 619-552-7162 or john@example.com.
+    His SSN on file is 123-45-6789.
     """, language="text")
 
 # Starting Upload box
@@ -60,7 +35,7 @@ uploaded_file = st.file_uploader("Choose your data file", type="txt")
 
 if uploaded_file is not None:
     # Run the logic when a file is uploaded
-    results = encrypt_data(uploaded_file.read())
+    results = sanitizer.mask_text(uploaded_file.read().decode("utf-8"))
 
     # Create two columns side-by-side (ratio of 3 to 1)
     col1, col2 = st.columns([3, 1])
@@ -68,14 +43,13 @@ if uploaded_file is not None:
     # LEFT COLUMN Preview section
     with col1:
         st.subheader("Processed Results")
-        for item in results:
-            st.success(item)
+        st.success(results)
 
     # RIGHT COLUMN Action section (Anchored at the top)
     with col2:
         st.subheader("Actions")
 
-        downloadable_text = "\n".join(results)
+        downloadable_text = results
 
         st.download_button(
             label = "📥 Download (.txt)",
