@@ -26,7 +26,7 @@ with st.sidebar:
 # User guide:
 with st.expander("See expected file format"):
     st.code("""
-    Contact John Doe at 619-552-7162 or john@example.com.
+    Contact John Doe at 619-233-2323 or john@example.com.
     His SSN on file is 123-45-6789.
     """, language="text")
 
