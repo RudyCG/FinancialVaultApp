@@ -1,3 +1,5 @@
+@'
+
 \# Financial Vault App
 
 
@@ -116,7 +118,7 @@ Measured with `evaluate.py` on 25 short fake documents (57 items to mask, 6 stri
 
 
 
-To measure the modes yourself: `python evaluate.py`. Test documents are in `test\_documents.py`.
+To measure the modes yourself, run `python evaluate.py`. The test documents are in `test\_documents.py`.
 
 
 
@@ -130,11 +132,13 @@ To measure the modes yourself: `python evaluate.py`. Test documents are in `test
 
 \- `llm\_pii\_detector.py`: local LLM detection, validation and masking
 
-\- `evaluate.py`, `test\_documents.py`: evaluation
+\- `evaluate.py` and `test\_documents.py`: evaluation
 
 \- `Dockerfile`: container setup
 
 
 
 The hosted demo at https://financialvault.streamlit.app/ runs the regex-only version, since the AI modes need a local Ollama install.
+
+'@ | Set-Content -Encoding utf8 README.md
 
